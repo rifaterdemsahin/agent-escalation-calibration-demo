@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" style="background:#1a1a2e">
+  <style>text{font-family:system-ui,sans-serif;}.heading{fill:#00d4aa;font-size:32px;font-weight:bold;}.sub{fill:#e0e0e0;font-size:18px;}.highlight{fill:#e94560;font-size:22px;font-weight:bold;}.badge{fill:#16213e;stroke:#00d4aa;stroke-width:1.5;}</style>
+  <rect x="50" y="40" width="700" height="520" rx="16" fill="#16213e" stroke="#00d4aa" stroke-width="2"/>
+  <text x="400" y="100" text-anchor="middle" class="heading">🔧 Customer Support Resolution Agent</text>
+  <line x1="100" y1="115" x2="700" y2="115" stroke="#334155" stroke-width="1"/>
+  <text x="400" y="155" text-anchor="middle" class="sub">First Contact Resolution (FCR) Challenge</text>
+  <rect x="220" y="180" width="360" height="60" rx="8" fill="#3d0000" stroke="#e94560" stroke-width="2"/>
+  <text x="400" y="210" text-anchor="middle" fill="#e94560" font-size="20" font-weight="bold">❌ Current FCR: 55%</text>
+  <text x="400" y="228" text-anchor="middle" fill="#e94560" font-size="14">Target: 80%</text>
+  <text x="400" y="280" text-anchor="middle" class="sub">📋 The Problem</text>
+  <text x="400" y="310" text-anchor="middle" fill="#c0c0c0" font-size="14">Agent escalates simple damage replacements (with photo evidence)</text>
+  <text x="400" y="335" text-anchor="middle" fill="#c0c0c0" font-size="14">While attempting complex policy exceptions autonomously</text>
+  <text x="400" y="380" text-anchor="middle" class="sub">🔬 The Solution</text>
+  <text x="400" y="410" text-anchor="middle" fill="#00d4aa" font-size="14">Add explicit escalation criteria with few-shot examples</text>
+  <rect x="250" y="440" width="300" height="50" rx="8" fill="#003d1a" stroke="#00d4aa" stroke-width="1.5"/>
+  <text x="400" y="462" text-anchor="middle" fill="#00d4aa" font-size="15">🏁 Target: 80% FCR ✅</text>
+  <text x="400" y="478" text-anchor="middle" fill="#00d4aa" font-size="12">Through proper escalation calibration</text>
+  <text x="400" y="540" text-anchor="middle" fill="#555" font-size="10">🤖 Auto-Detect (Executing AI Assistant Model — DeepSeek V4 Flash)</text>
+</svg>

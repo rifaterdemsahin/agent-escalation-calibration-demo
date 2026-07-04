@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" style="background:#1a1a2e">
+  <style>text{font-family:system-ui,sans-serif;}</style>
+  <rect x="50" y="30" width="700" height="540" rx="16" fill="#16213e" stroke="#00d4aa" stroke-width="2"/>
+  <text x="400" y="70" text-anchor="middle" fill="#00d4aa" font-size="24" font-weight="bold">🏗️ Domain Model Architecture</text>
+  <line x1="80" y1="85" x2="720" y2="85" stroke="#334155" stroke-width="1"/>
+
+  <!-- Layer 1: Domain -->
+  <rect x="80" y="105" width="640" height="60" rx="6" fill="#0f3460" stroke="#00d4aa" stroke-width="1.5"/>
+  <text x="120" y="128" fill="#00d4aa" font-size="13" font-weight="bold">📋 Domain Layer</text>
+  <text x="120" y="148" fill="#c0c0c0" font-size="11">Ticket (type, complexity, hasPhotoEvidence, requiresPolicyException)</text>
+  <text x="120" y="162" fill="#c0c0c0" font-size="11">Result (status, escalationReason, errorContext, attemptLog)</text>
+  <text x="120" y="176" fill="#c0c0c0" font-size="11">Metrics (FCR, escalationAccuracy, coordinatorInterventions, tokens)</text>
+
+  <!-- Layer 2: Infrastructure -->
+  <rect x="80" y="190" width="640" height="55" rx="6" fill="#0f3460" stroke="#e8c766" stroke-width="1.5"/>
+  <text x="120" y="210" fill="#e8c766" font-size="13" font-weight="bold">⚙️ Infrastructure Layer</text>
+  <text x="120" y="228" fill="#c0c0c0" font-size="11">PolicyEngine, PhotoValidator, TokenCounter, EscalationLogger</text>
+  <text x="120" y="242" fill="#c0c0c0" font-size="11">TransientError (recoverable), FatalError (unrecoverable), EscalationError</text>
+
+  <!-- Layer 3: Subagents -->
+  <rect x="80" y="270" width="300" height="70" rx="6" fill="#3d0000" stroke="#e94560" stroke-width="1.5"/>
+  <text x="230" y="292" text-anchor="middle" fill="#e94560" font-size="13" font-weight="bold">❌ NaiveSubagent</text>
+  <text x="95" y="312" fill="#c0c0c0" font-size="11">No escalation criteria</text>
+  <text x="95" y="328" fill="#c0c0c0" font-size="11">Guesses autonomously → wrong actions</text>
+
+  <rect x="420" y="270" width="300" height="70" rx="6" fill="#003d1a" stroke="#00d4aa" stroke-width="1.5"/>
+  <text x="570" y="292" text-anchor="middle" fill="#00d4aa" font-size="13" font-weight="bold">✅ ResilientSubagent</text>
+  <text x="435" y="312" fill="#c0c0c0" font-size="11">Explicit escalation criteria + few-shot</text>
+  <text x="435" y="328" fill="#c0c0c0" font-size="11">classifyTicket → correct action</text>
+
+  <!-- Layer 4: Coordinator (duck-typed) -->
+  <rect x="80" y="365" width="640" height="50" rx="6" fill="#0f3460" stroke="#00d4aa" stroke-width="1.5"/>
+  <text x="120" y="388" fill="#00d4aa" font-size="13" font-weight="bold">🔄 Coordinator (Duck-Typed Interface)</text>
+  <text x="120" y="406" fill="#c0c0c0" font-size="11">process(ticket) → Result — same contract for both naive and resilient subagents</text>
+
+  <!-- Key insight -->
+  <rect x="80" y="440" width="640" height="70" rx="8" fill="#003d1a" stroke="#00d4aa" stroke-width="1"/>
+  <text x="400" y="462" text-anchor="middle" fill="#00d4aa" font-size="14" font-weight="bold">💡 Key Insight</text>
+  <text x="100" y="483" fill="#c0c0c0" font-size="11">The coordinator treats both subagents identically (duck-typed). The difference is in the subagent logic: one has explicit criteria,</text>
+  <text x="100" y="500" fill="#c0c0c0" font-size="11">one doesn't. This is the architectural seam that makes the resilient pattern superior.</text>
+
+  <text x="400" y="550" text-anchor="middle" fill="#555" font-size="10">🤖 Auto-Detect (DeepSeek V4 Flash)</text>
+</svg>

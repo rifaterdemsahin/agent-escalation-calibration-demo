@@ -1,0 +1,30 @@
+{
+  "name": "agent-escalation-remotion",
+  "version": "1.0.0",
+  "description": "Remotion video renderer for agent escalation calibration scenes",
+  "scripts": {
+    "start": "remotion studio",
+    "render:all": "node render-all.mjs",
+    "render:scene1": "remotion render src/index.ts Scene1Title exports/scene1-title.mp4",
+    "render:scene2": "remotion render src/index.ts Scene2Naive exports/scene2-naive.mp4",
+    "render:scene3": "remotion render src/index.ts Scene3Resilient exports/scene3-resilient.mp4",
+    "render:scene4": "remotion render src/index.ts Scene4Metrics exports/scene4-metrics.mp4",
+    "render:step1": "remotion render src/index.ts Step1Domain exports/step1-domain.mp4",
+    "render:step2": "remotion render src/index.ts Step2CLI exports/step2-cli.mp4",
+    "render:step4": "remotion render src/index.ts Step4Outro exports/step4-outro.mp4",
+    "render:full": "remotion render src/index.ts FullVideo exports/full-video.mp4",
+    "studio": "remotion studio src/index.ts"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.484",
+    "@remotion/renderer": "4.0.484",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.484"
+  },
+  "devDependencies": {
+    "@remotion/cli": "4.0.484",
+    "@types/react": "^18.3.12",
+    "typescript": "^5.6.3"
+  }
+}

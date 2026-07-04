@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 750" style="background:#1a1a2e">
+  <style>
+    text { font-family: monospace; }
+    .actor-box { fill: #0f3460; stroke: #00d4aa; stroke-width: 2; rx: 8; }
+    .naive-box { fill: #3d0000; stroke: #e94560; stroke-width: 2; rx: 6; }
+    .resilient-box { fill: #003d1a; stroke: #00d4aa; stroke-width: 2; rx: 6; }
+    .decision { fill: #16213e; stroke: #e8c766; stroke-width: 2; rx: 4; }
+    .arrow { stroke: #e0e0e0; stroke-width: 1.5; fill: none; }
+    .arrow-red { stroke: #e94560; stroke-width: 1.5; fill: none; }
+    .arrow-green { stroke: #00d4aa; stroke-width: 1.5; fill: none; }
+    .label { fill: #c0c0c0; font-size: 10px; }
+    .label-red { fill: #e94560; font-size: 10px; }
+    .label-green { fill: #00d4aa; font-size: 10px; }
+    .title { fill: #e0e0e0; font-size: 12px; font-weight: bold; }
+    .phase { fill: #e8c766; font-size: 11px; }
+  </style>
+
+  <!-- Title -->
+  <text x="450" y="30" text-anchor="middle" class="title" font-size="16">Runtime Sequence: Ticket Processing & Escalation</text>
+
+  <!-- Column headers -->
+  <text x="100" y="55" text-anchor="middle" class="title">User</text>
+  <text x="300" y="55" text-anchor="middle" class="title">Coordinator</text>
+  <text x="500" y="55" text-anchor="middle" class="title">Subagent</text>
+  <text x="700" y="55" text-anchor="middle" class="title">Policy Engine</text>
+
+  <!-- Lifelines -->
+  <line x1="100" y1="60" x2="100" y2="700" stroke="#334155" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="300" y1="60" x2="300" y2="700" stroke="#334155" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="500" y1="60" x2="500" y2="700" stroke="#334155" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="700" y1="60" x2="700" y2="700" stroke="#334155" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- Phase divider -->
+  <line x1="40" y1="170" x2="860" y2="170" stroke="#e94560" stroke-width="1" stroke-dasharray="8 4"/>
+  <text x="50" y="165" class="phase" fill="#e94560">❌ NAIVE FLOW</text>
+
+  <!-- 1. Submit tickets -->
+  <line x1="100" y1="80" x2="300" y2="80" class="arrow"/>
+  <polygon points="290,75 300,80 290,85" fill="#e0e0e0"/>
+  <text x="120" y="73" class="label">20 tickets</text>
+
+  <line x1="300" y1="90" x2="500" y2="90" class="arrow"/>
+  <polygon points="490,85 500,90 490,95" fill="#e0e0e0"/>
+  <text x="320" y="83" class="label">process(ticket)</text>
+
+  <!-- 2. Naive: No criteria -> wrong decisions -->
+  <rect x="380" y="100" width="240" height="40" class="naive-box"/>
+  <text x="500" y="118" text-anchor="middle" class="title" fill="#e94560">🤷 No Escalation Criteria</text>
+  <text x="500" y="132" text-anchor="middle" class="label" fill="#e94560">Agent guesses what to do</text>
+
+  <line x1="500" y1="140" x2="700" y2="140" class="arrow"/>
+  <polygon points="690,135 700,140 690,145" fill="#e0e0e0"/>
+  <text x="520" y="133" class="label">checkPolicy(ticket)</text>
+
+  <!-- Naive bubble: attempts complex self -->
+  <rect x="380" y="150" width="240" height="30" class="naive-box"/>
+  <text x="500" y="168" text-anchor="middle" class="label" fill="#e94560">❌ Attempts complex override</text>
+
+  <!-- Red error arrow back -->
+  <line x1="500" y1="180" x2="300" y2="180" class="arrow-red"/>
+  <polygon points="310,175 300,180 310,185" fill="#e94560"/>
+  <text x="320" y="173" class="label-red">⚠️ FatalError thrown</text>
+
+  <line x1="300" y1="190" x2="100" y2="190" class="arrow-red"/>
+  <polygon points="110,185 100,190 110,195" fill="#e94560"/>
+  <text x="120" y="183" class="label-red">❌ Coordinator forced escalation</text>
+
+  <!-- Naive results -->
+  <rect x="380" y="205" width="240" height="25" class="naive-box"/>
+  <text x="500" y="222" text-anchor="middle" class="label" fill="#e94560">3 coordinator interventions</text>
+
+  <!-- Phase divider 2 -->
+  <line x1="40" y1="250" x2="860" y2="250" stroke="#00d4aa" stroke-width="1" stroke-dasharray="8 4"/>
+  <text x="50" y="245" class="phase" fill="#00d4aa">✅ RESILIENT FLOW</text>
+
+  <!-- 3. Resilient: classify first -->
+  <line x1="300" y1="270" x2="500" y2="270" class="arrow"/>
+  <polygon points="490,265 500,270 490,275" fill="#e0e0e0"/>
+
+  <rect x="380" y="280" width="240" height="45" class="resilient-box"/>
+  <text x="500" y="298" text-anchor="middle" class="title" fill="#00d4aa">📋 Classify Ticket</text>
+  <text x="500" y="312" text-anchor="middle" class="label" fill="#00d4aa">Escalation criteria + few-shot examples</text>
+
+  <!-- Decision diamond: complex? -->
+  <polygon points="500,340 540,365 500,390 460,365" class="decision"/>
+  <text x="500" y="368" text-anchor="middle" class="label" fill="#e8c766" font-size="9">Policy</text>
+  <text x="500" y="380" text-anchor="middle" class="label" fill="#e8c766" font-size="9">exception?</text>
+
+  <!-- Branch: yes -> escalate -->
+  <line x1="540" y1="365" x2="700" y2="365" class="arrow-green"/>
+  <polygon points="690,360 700,365 690,370" fill="#00d4aa"/>
+  <text x="560" y="358" class="label-green">Yes</text>
+
+  <rect x="650" y="345" width="130" height="25" class="resilient-box"/>
+  <text x="715" y="362" text-anchor="middle" class="label" fill="#00d4aa">✅ Escalate to human</text>
+
+  <!-- Branch: no -> resolve -->
+  <line x1="460" y1="365" x2="100" y2="365" class="arrow-green"/>
+  <polygon points="110,360 100,365 110,370" fill="#00d4aa"/>
+  <text x="250" y="358" class="label-green">No → Resolve autonomously</text>
+
+  <!-- Photo validation -->
+  <line x1="300" y1="410" x2="500" y2="410" class="arrow"/>
+  <polygon points="490,405 500,410 490,415" fill="#e0e0e0"/>
+  <text x="320" y="403" class="label">validate photo</text>
+
+  <rect x="380" y="420" width="240" height="30" class="resilient-box"/>
+  <text x="500" y="438" text-anchor="middle" class="label" fill="#00d4aa">🔍 Photo valid? Yes → continue</text>
+
+  <!-- Retry logic -->
+  <line x1="500" y1="450" x2="700" y2="450" class="arrow"/>
+  <polygon points="690,445 700,450 690,455" fill="#e0e0e0"/>
+  <text x="520" y="443" class="label">checkPolicy (retry x2)</text>
+
+  <rect x="380" y="460" width="240" height="30" class="resilient-box"/>
+  <text x="500" y="478" text-anchor="middle" class="label" fill="#00d4aa">🔄 Retry on transient failures</text>
+
+  <!-- Final resolve -->
+  <line x1="500" y1="490" x2="300" y2="490" class="arrow-green"/>
+  <polygon points="310,485 300,490 310,495" fill="#00d4aa"/>
+  <text x="320" y="483" class="label-green">✅ Result{status: resolved}</text>
+
+  <line x1="300" y1="500" x2="100" y2="500" class="arrow-green"/>
+  <polygon points="110,495 100,500 110,505" fill="#00d4aa"/>
+  <text x="120" y="493" class="label-green">🎯 80% FCR achieved</text>
+
+  <!-- Comparison summary -->
+  <rect x="100" y="540" width="700" height="100" fill="#16213e" stroke="#334155" stroke-width="1" rx="8"/>
+  <text x="450" y="558" text-anchor="middle" class="title" font-size="13">🔬 Key Difference: Explicit Criteria vs Guesswork</text>
+  <line x1="120" y1="565" x2="780" y2="565" stroke="#334155" stroke-width="1"/>
+  <text x="120" y="582" class="label-red" font-size="11">❌ Naive: 55% FCR, ~3 interventions, FatalErrors bubble up</text>
+  <text x="120" y="600" class="label-green" font-size="11">✅ Resilient: 80% FCR, ~1 intervention, structured escalation, retry logic</text>
+  <text x="120" y="620" class="label" font-size="10">💡 Input Token Savings: ~40% fewer wasted tokens on wrong escalations</text>
+  <text x="120" y="636" class="label" font-size="10">🤖 Created by: Auto-Detect (Executing AI Assistant Model — DeepSeek V4 Flash)</text>
+</svg>

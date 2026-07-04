@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" style="background:#1a1a2e">
+  <style>text{font-family:system-ui,sans-serif;}</style>
+  <rect x="50" y="30" width="700" height="540" rx="16" fill="#16213e" stroke="#00d4aa" stroke-width="2"/>
+  <text x="400" y="75" text-anchor="middle" fill="#00d4aa" font-size="28" font-weight="bold">✅ Resilient: Explicit Escalation Criteria</text>
+  <line x1="80" y1="90" x2="720" y2="90" stroke="#334155" stroke-width="1"/>
+
+  <!-- System prompt with criteria -->
+  <rect x="80" y="110" width="640" height="120" rx="8" fill="#003d1a" stroke="#00d4aa" stroke-width="1.5"/>
+  <text x="400" y="135" text-anchor="middle" fill="#00d4aa" font-size="14" font-weight="bold">📜 System Prompt with Escalation Criteria</text>
+  <line x1="90" y1="145" x2="710" y2="145" stroke="#226644" stroke-width="1"/>
+  <text x="100" y="163" fill="#c0c0c0" font-size="11">🟢 RESOLVE if: Standard replacement + photo evidence + no policy exception</text>
+  <text x="100" y="180" fill="#c0c0c0" font-size="11">🔴 ESCALATE if: Policy exception requested, needs manager approval, damages &gt;$500</text>
+  <text x="100" y="197" fill="#c0c0c0" font-size="11">🔴 ESCALATE if: Customer requests human, safety/security concern</text>
+  <text x="100" y="215" fill="#c0c0c0" font-size="11">📋 Few-shot examples: 4 concrete scenarios with correct actions</text>
+
+  <!-- Left: Simple ticket -> Resolves correctly -->
+  <rect x="80" y="255" width="300" height="160" rx="8" fill="#003d1a" stroke="#00d4aa" stroke-width="1.5"/>
+  <text x="230" y="280" text-anchor="middle" fill="#00d4aa" font-size="15" font-weight="bold">📦 Simple Replacement</text>
+  <line x1="90" y1="290" x2="370" y2="290" stroke="#226644" stroke-width="1"/>
+  <text x="230" y="310" text-anchor="middle" fill="#c0c0c0" font-size="11">Photo evidence provided</text>
+  <text x="230" y="330" text-anchor="middle" fill="#c0c0c0" font-size="11">🔍 Checking criteria... MATCHES RESOLVE</text>
+  <text x="230" y="355" text-anchor="middle" fill="#00d4aa" font-size="14">✅ Resolved autonomously</text>
+  <text x="230" y="375" text-anchor="middle" fill="#00d4aa" font-size="12">FCR: +1 point</text>
+  <text x="230" y="398" text-anchor="middle" fill="#00d4aa" font-size="11">🎯 Criteria-guided decision</text>
+
+  <!-- Right: Complex ticket -> Escalates correctly -->
+  <rect x="420" y="255" width="300" height="160" rx="8" fill="#003d1a" stroke="#00d4aa" stroke-width="1.5"/>
+  <text x="570" y="280" text-anchor="middle" fill="#e8c766" font-size="15" font-weight="bold">⚖️ Policy Exception</text>
+  <line x1="430" y1="290" x2="710" y2="290" stroke="#226644" stroke-width="1"/>
+  <text x="570" y="310" text-anchor="middle" fill="#c0c0c0" font-size="11">60-day return requested</text>
+  <text x="570" y="330" text-anchor="middle" fill="#c0c0c0" font-size="11">🔍 Checking criteria... MATCHES ESCALATE</text>
+  <text x="570" y="355" text-anchor="middle" fill="#e8c766" font-size="14">🔄 Escalated to human</text>
+  <text x="570" y="375" text-anchor="middle" fill="#e8c766" font-size="12">With structured context</text>
+  <text x="570" y="398" text-anchor="middle" fill="#00d4aa" font-size="11">✅ Correct escalation!</text>
+
+  <!-- Benefits -->
+  <rect x="80" y="440" width="640" height="80" rx="8" fill="#003d1a" stroke="#00d4aa" stroke-width="1"/>
+  <text x="400" y="462" text-anchor="middle" fill="#00d4aa" font-size="14" font-weight="bold">🎯 Benefits</text>
+  <text x="100" y="482" fill="#c0c0c0" font-size="11">✅ First Contact Resolution: 55% → 80%   ✅ Coordinator overhead: Reduced</text>
+  <text x="100" y="500" fill="#c0c0c0" font-size="11">✅ Input token waste: Reduced ~40%   ✅ Correct calibrations: 95%+ accuracy</text>
+
+  <text x="400" y="550" text-anchor="middle" fill="#555" font-size="10">🤖 Auto-Detect (DeepSeek V4 Flash)</text>
+</svg>

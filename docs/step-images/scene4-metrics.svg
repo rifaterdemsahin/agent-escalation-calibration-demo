@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" style="background:#1a1a2e">
+  <style>text{font-family:system-ui,sans-serif;}</style>
+  <rect x="50" y="30" width="700" height="540" rx="16" fill="#16213e" stroke="#e8c766" stroke-width="2"/>
+  <text x="400" y="75" text-anchor="middle" fill="#e8c766" font-size="28" font-weight="bold">📊 Metrics Comparison</text>
+  <line x1="80" y1="90" x2="720" y2="90" stroke="#334155" stroke-width="1"/>
+  <text x="400" y="120" text-anchor="middle" fill="#e0e0e0" font-size="14">Naive (No Criteria) vs Resilient (Explicit Criteria + Few-shot)</text>
+
+  <!-- Table header -->
+  <rect x="80" y="140" width="200" height="35" rx="4" fill="#0f3460"/>
+  <rect x="280" y="140" width="200" height="35" rx="4" fill="#3d0000"/>
+  <rect x="480" y="140" width="200" height="35" rx="4" fill="#003d1a"/>
+  <text x="180" y="163" text-anchor="middle" fill="#e0e0e0" font-size="13" font-weight="bold">Metric</text>
+  <text x="380" y="163" text-anchor="middle" fill="#e94560" font-size="13" font-weight="bold">❌ Naive</text>
+  <text x="580" y="163" text-anchor="middle" fill="#00d4aa" font-size="13" font-weight="bold">✅ Resilient</text>
+
+  <!-- FCR -->
+  <rect x="80" y="180" width="200" height="40" rx="4" fill="#16213e" stroke="#334155" stroke-width="1"/>
+  <rect x="280" y="180" width="200" height="40" rx="4" fill="#2d0000" stroke="#e94560" stroke-width="1"/>
+  <rect x="480" y="180" width="200" height="40" rx="4" fill="#002d15" stroke="#00d4aa" stroke-width="1"/>
+  <text x="180" y="206" text-anchor="middle" fill="#e0e0e0" font-size="13">📈 FCR</text>
+  <text x="380" y="206" text-anchor="middle" fill="#e94560" font-size="16" font-weight="bold">55%</text>
+  <text x="580" y="206" text-anchor="middle" fill="#00d4aa" font-size="16" font-weight="bold">80%</text>
+
+  <!-- Escalation Accuracy -->
+  <rect x="80" y="225" width="200" height="40" rx="4" fill="#16213e" stroke="#334155" stroke-width="1"/>
+  <rect x="280" y="225" width="200" height="40" rx="4" fill="#2d0000" stroke="#e94560" stroke-width="1"/>
+  <rect x="480" y="225" width="200" height="40" rx="4" fill="#002d15" stroke="#00d4aa" stroke-width="1"/>
+  <text x="180" y="251" text-anchor="middle" fill="#e0e0e0" font-size="13">🎯 Escalation Accuracy</text>
+  <text x="380" y="251" text-anchor="middle" fill="#e94560" font-size="16" font-weight="bold">65%</text>
+  <text x="580" y="251" text-anchor="middle" fill="#00d4aa" font-size="16" font-weight="bold">95%</text>
+
+  <!-- Coordinator Interventions -->
+  <rect x="80" y="270" width="200" height="40" rx="4" fill="#16213e" stroke="#334155" stroke-width="1"/>
+  <rect x="280" y="270" width="200" height="40" rx="4" fill="#2d0000" stroke="#e94560" stroke-width="1"/>
+  <rect x="480" y="270" width="200" height="40" rx="4" fill="#002d15" stroke="#00d4aa" stroke-width="1"/>
+  <text x="180" y="296" text-anchor="middle" fill="#e0e0e0" font-size="13">🔄 Coordinator Interventions</text>
+  <text x="380" y="296" text-anchor="middle" fill="#e94560" font-size="16" font-weight="bold">HIGH (3+)</text>
+  <text x="580" y="296" text-anchor="middle" fill="#00d4aa" font-size="16" font-weight="bold">LOW (1)</text>
+
+  <!-- Input Token Waste -->
+  <rect x="80" y="315" width="200" height="40" rx="4" fill="#16213e" stroke="#334155" stroke-width="1"/>
+  <rect x="280" y="315" width="200" height="40" rx="4" fill="#2d0000" stroke="#e94560" stroke-width="1"/>
+  <rect x="480" y="315" width="200" height="40" rx="4" fill="#002d15" stroke="#00d4aa" stroke-width="1"/>
+  <text x="180" y="341" text-anchor="middle" fill="#e0e0e0" font-size="13">💡 Input Token Waste</text>
+  <text x="380" y="341" text-anchor="middle" fill="#e94560" font-size="16" font-weight="bold">HIGH</text>
+  <text x="580" y="341" text-anchor="middle" fill="#00d4aa" font-size="16" font-weight="bold">~40% LESS</text>
+
+  <!-- Escalation Errors -->
+  <rect x="80" y="360" width="200" height="40" rx="4" fill="#16213e" stroke="#334155" stroke-width="1"/>
+  <rect x="280" y="360" width="200" height="40" rx="4" fill="#2d0000" stroke="#e94560" stroke-width="1"/>
+  <rect x="480" y="360" width="200" height="40" rx="4" fill="#002d15" stroke="#00d4aa" stroke-width="1"/>
+  <text x="180" y="386" text-anchor="middle" fill="#e0e0e0" font-size="13">❌ Escalation Errors</text>
+  <text x="380" y="386" text-anchor="middle" fill="#e94560" font-size="16" font-weight="bold">7</text>
+  <text x="580" y="386" text-anchor="middle" fill="#00d4aa" font-size="16" font-weight="bold">1</text>
+
+  <!-- Resolution Rate -->
+  <rect x="80" y="405" width="200" height="40" rx="4" fill="#16213e" stroke="#334155" stroke-width="1"/>
+  <rect x="280" y="405" width="200" height="40" rx="4" fill="#2d0000" stroke="#e94560" stroke-width="1"/>
+  <rect x="480" y="405" width="200" height="40" rx="4" fill="#002d15" stroke="#00d4aa" stroke-width="1"/>
+  <text x="180" y="431" text-anchor="middle" fill="#e0e0e0" font-size="13">✅ Resolution Rate</text>
+  <text x="380" y="431" text-anchor="middle" fill="#e94560" font-size="16" font-weight="bold">40%</text>
+  <text x="580" y="431" text-anchor="middle" fill="#00d4aa" font-size="16" font-weight="bold">75%</text>
+
+  <!-- Summary -->
+  <rect x="80" y="465" width="640" height="60" rx="8" fill="#003d1a" stroke="#00d4aa" stroke-width="1.5"/>
+  <text x="400" y="488" text-anchor="middle" fill="#00d4aa" font-size="15" font-weight="bold">🎯 Result: 80% FCR Target Achieved ✅</text>
+  <text x="400" y="510" text-anchor="middle" fill="#c0c0c0" font-size="12">Explicit escalation criteria + few-shot examples properly calibrate agent decisions</text>
+
+  <text x="400" y="550" text-anchor="middle" fill="#555" font-size="10">🤖 Auto-Detect (DeepSeek V4 Flash)</text>
+</svg>

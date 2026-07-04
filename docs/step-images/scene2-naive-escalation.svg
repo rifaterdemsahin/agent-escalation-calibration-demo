@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" style="background:#1a1a2e">
+  <style>text{font-family:system-ui,sans-serif;}</style>
+  <rect x="50" y="30" width="700" height="540" rx="16" fill="#16213e" stroke="#e94560" stroke-width="2"/>
+  <text x="400" y="75" text-anchor="middle" fill="#e94560" font-size="28" font-weight="bold">❌ Naive Approach: No Escalation Criteria</text>
+  <line x1="80" y1="90" x2="720" y2="90" stroke="#334155" stroke-width="1"/>
+
+  <text x="400" y="125" text-anchor="middle" fill="#e0e0e0" font-size="16">"Handle this ticket" — Agent has no guidance on what to handle vs escalate</text>
+
+  <!-- Left: Simple ticket -> Wrongly escalates -->
+  <rect x="80" y="150" width="300" height="180" rx="8" fill="#3d0000" stroke="#e94560" stroke-width="1.5"/>
+  <text x="230" y="175" text-anchor="middle" fill="#e94560" font-size="16" font-weight="bold">📦 Simple Replacement</text>
+  <line x1="90" y1="185" x2="370" y2="185" stroke="#552222" stroke-width="1"/>
+  <text x="230" y="205" text-anchor="middle" fill="#c0c0c0" font-size="12">Damage replacement with photo evidence</text>
+  <text x="230" y="225" text-anchor="middle" fill="#c0c0c0" font-size="12">✅ Should: RESOLVE</text>
+  <text x="230" y="250" text-anchor="middle" fill="#e94560" font-size="14">🤷 Agent: I'm not sure...</text>
+  <text x="230" y="270" text-anchor="middle" fill="#e94560" font-size="14">🔄 Escalates to human</text>
+  <text x="230" y="295" text-anchor="middle" fill="#e94560" font-size="12">❌ Wrong! Wasted human time</text>
+  <text x="230" y="318" text-anchor="middle" fill="#e94560" font-size="11">FCR drops → 55%</text>
+
+  <!-- Right: Complex ticket -> Wrongly handles -->
+  <rect x="420" y="150" width="300" height="180" rx="8" fill="#3d0000" stroke="#e94560" stroke-width="1.5"/>
+  <text x="570" y="175" text-anchor="middle" fill="#e94560" font-size="16" font-weight="bold">⚖️ Policy Exception</text>
+  <line x1="430" y1="185" x2="710" y2="185" stroke="#552222" stroke-width="1"/>
+  <text x="570" y="205" text-anchor="middle" fill="#c0c0c0" font-size="12">Customer wants 60-day return</text>
+  <text x="570" y="225" text-anchor="middle" fill="#c0c0c0" font-size="12">❌ Should: ESCALATE</text>
+  <text x="570" y="250" text-anchor="middle" fill="#e94560" font-size="14">🤷 Agent: I can handle this!</text>
+  <text x="570" y="270" text-anchor="middle" fill="#e94560" font-size="14">⚡ Tries to override policy</text>
+  <text x="570" y="295" text-anchor="middle" fill="#e94560" font-size="12">❌ Fails — not authorized</text>
+  <text x="570" y="318" text-anchor="middle" fill="#e94560" font-size="11">Error: PolicyException</text>
+
+  <!-- Bottom: Consequences -->
+  <rect x="80" y="360" width="640" height="100" rx="8" fill="#2d0000" stroke="#e94560" stroke-width="1"/>
+  <text x="400" y="385" text-anchor="middle" fill="#e94560" font-size="16" font-weight="bold">⚠️ Consequences of No Criteria</text>
+  <text x="100" y="410" fill="#c0c0c0" font-size="12">• Simple tickets escalated unnecessarily → Human team overwhelmed</text>
+  <text x="100" y="430" fill="#c0c0c0" font-size="12">• Complex tickets handled autonomously → Policy violations, errors</text>
+  <text x="100" y="450" fill="#c0c0c0" font-size="12">• Coordinator intervention required → Input token waste, latency</text>
+
+  <text x="400" y="540" text-anchor="middle" fill="#555" font-size="10">🤖 Auto-Detect (DeepSeek V4 Flash)</text>
+</svg>

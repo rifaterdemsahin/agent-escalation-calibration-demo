@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Agent Escalation Calibration Demo - Claude AI Architect Exam Solution">
+<title>🔧 Agent Escalation Calibration Demo</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,sans-serif;background:#0a0a1a;color:#e0e0e0;overflow-x:hidden}
+:root{--cyber-cyan:#00d4aa;--crimson:#e94560;--gold:#e8c766;--bg-dark:#1a1a2e;--bg-darker:#0a0a1a;--bg-card:#16213e;--text-dim:#8899aa}
+
+/* GSAP Cinematic Scenes */
+.cinematic-scene{position:fixed;top:0;left:0;width:100vw;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg-dark);z-index:100;opacity:0;pointer-events:none;padding:40px;overflow:hidden}
+.cinematic-scene h1{font-size:clamp(36px,5vw,72px);margin-bottom:20px;text-align:center}
+.cinematic-scene h2{font-size:clamp(28px,4vw,56px);margin-bottom:15px;text-align:center}
+.cinematic-scene h3{font-size:clamp(22px,3vw,36px);margin-bottom:10px;text-align:center}
+.cinematic-scene p{font-size:clamp(16px,2vw,28px);text-align:center;max-width:900px;line-height:1.5}
+.cinematic-scene .subtitle{color:var(--text-dim);font-size:clamp(14px,1.5vw,22px);margin-top:10px}
+.metric-value{font-size:clamp(48px,6vw,80px);font-weight:bold}
+.metric-label{font-size:clamp(14px,1.5vw,22px);color:var(--text-dim);margin-top:8px}
+
+/* Pillars */
+.pillar-grid{display:flex;gap:30px;margin-top:40px;flex-wrap:wrap;justify-content:center}
+.pillar{background:#003d1a;border:2px solid var(--cyber-cyan);border-radius:12px;padding:25px;width:280px;text-align:center}
+.pillar .icon{font-size:48px;margin-bottom:10px}
+.pillar h3{color:var(--cyber-cyan);font-size:22px}
+.pillar p{color:#c0c0c0;font-size:16px;margin-top:8px}
+
+/* Main content area */
+.main-content{padding:80px 20px 40px;max-width:1200px;margin:0 auto;position:relative;z-index:10;margin-top:100vh}
+.content-section{margin-bottom:60px;scroll-margin-top:100px}
+.content-section h2{font-size:32px;color:var(--cyber-cyan);margin-bottom:20px;border-bottom:2px solid #334155;padding-bottom:10px}
+.content-section h3{font-size:24px;color:var(--gold);margin:20px 0 10px}
+.content-section p{font-size:16px;line-height:1.7;color:#c0c0c0;margin-bottom:15px}
+
+/* Cards */
+.card{background:var(--bg-card);border:1px solid #334155;border-radius:12px;padding:25px;margin-bottom:20px}
+.card.success{border-color:var(--cyber-cyan);background:#003d1a33}
+.card.fail{border-color:var(--crimson);background:#3d000033}
+.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.card-title{font-size:20px;font-weight:bold}
+
+/* Image gallery with modal */
+.image-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;margin:20px 0}
+.image-gallery img{width:100%;border-radius:8px;border:2px solid #334155;cursor:zoom-in;transition:transform .2s,border-color .2s}
+.image-gallery img:hover{transform:scale(1.03);border-color:var(--cyber-cyan)}
+
+.modal{display:none;position:fixed;z-index:9999;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.95);align-items:center;justify-content:center;cursor:zoom-out}
+.modal.active{display:flex}
+.modal img{max-width:95vw;max-height:95vh;object-fit:contain;border-radius:4px}
+.modal-close{position:absolute;top:20px;right:30px;font-size:36px;color:white;cursor:pointer;background:none;border:none;font-family:system-ui}
+
+/* Video embeds */
+.video-embed{margin:20px 0;border-radius:12px;overflow:hidden;border:2px solid #334155}
+.video-embed video{width:100%;display:block}
+
+/* Scoreboard table */
+.scoreboard{background:var(--bg-darker);border:2px solid var(--cyber-cyan);border-radius:12px;padding:25px;margin:25px 0;overflow-x:auto}
+.scoreboard table{width:100%;border-collapse:collapse;font-size:14px}
+.scoreboard th{color:var(--cyber-cyan);text-align:left;padding:10px 12px;border-bottom:2px solid #334155;font-weight:bold}
+.scoreboard td{padding:10px 12px;border-bottom:1px solid #1a1a2e}
+.scoreboard tr:last-child td{border-bottom:none}
+.scoreboard .naive{color:var(--crimson)}
+.scoreboard .resilient{color:var(--cyber-cyan)}
+
+/* Interactive Calculator */
+.calculator-widget{background:var(--bg-darker);border:2px solid var(--gold);border-radius:12px;padding:25px;margin:20px 0}
+.calc-row{display:flex;align-items:center;gap:15px;margin:12px 0;flex-wrap:wrap}
+.calc-row label{min-width:200px;color:var(--text-dim);font-size:14px}
+.calc-row input[type=range]{flex:1;min-width:150px;accent-color:var(--cyber-cyan)}
+.calc-row input[type=number]{width:80px;padding:6px 10px;border-radius:6px;border:1px solid #334155;background:var(--bg-dark);color:var(--cyber-cyan);font-size:14px;font-family:monospace}
+.calc-result{font-size:24px;font-weight:bold;color:var(--cyber-cyan);text-align:center;padding:15px;margin-top:10px;background:var(--bg-card);border-radius:8px}
+
+/* Terminal Simulator */
+.terminal-sim{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0}
+.terminal-col{background:#0a0a1a;border-radius:8px;padding:15px;font-family:monospace;font-size:13px;line-height:1.6;min-height:300px;border:2px solid #334155;position:relative;overflow:hidden}
+.terminal-col.naive{border-color:var(--crimson)}
+.terminal-col.resilient{border-color:var(--cyber-cyan)}
+.terminal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #334155}
+.terminal-header .label{font-weight:bold;font-size:14px}
+.terminal-body{white-space:pre-wrap;word-break:break-all}
+.terminal-cursor{display:inline-block;width:8px;height:14px;background:var(--cyber-cyan);animation:blink 1s step-end infinite;vertical-align:text-bottom}
+@keyframes blink{50%{opacity:0}}
+
+/* Web Speech Section */
+.speech-bar{display:flex;align-items:center;gap:12px;margin:15px 0;flex-wrap:wrap}
+.speech-btn{padding:10px 18px;border-radius:8px;border:none;cursor:pointer;font-size:14px;font-weight:bold;transition:all .2s}
+.speech-btn.play{background:var(--cyber-cyan);color:var(--bg-darker)}
+.speech-btn.play:hover{background:#00e6b8}
+.speech-btn.pause{background:var(--gold);color:var(--bg-darker)}
+.speech-btn.stop{background:var(--crimson);color:white}
+.speech-indicator{display:none;padding:6px 14px;border-radius:20px;background:var(--cyber-cyan);color:var(--bg-darker);font-size:12px;font-weight:bold;animation:pulse 1.5s ease-in-out infinite}
+.speech-indicator.active{display:inline-block}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+.narrating{outline:3px solid var(--gold);outline-offset:4px;border-radius:8px;transition:outline .3s}
+
+/* Controls */
+.controls-bar{position:fixed;bottom:20px;right:20px;z-index:1000;display:flex;gap:8px}
+.controls-bar button{padding:10px 16px;border-radius:8px;border:1px solid #334155;background:var(--bg-card);color:var(--text-dim);cursor:pointer;font-size:12px;transition:all .2s;backdrop-filter:blur(8px)}
+.controls-bar button:hover{background:var(--bg-dark);color:var(--cyber-cyan);border-color:var(--cyber-cyan)}
+
+/* Responsive */
+@media(max-width:768px){
+  .terminal-sim{grid-template-columns:1fr}
+  .pillar-grid{gap:15px}
+  .pillar{width:100%;max-width:350px}
+  .main-content{padding:60px 15px 30px}
+}
+
+/* A11y - prefers reduced motion */
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
+  .cinematic-scene{opacity:1!important;position:relative!important;height:auto!important;min-height:100vh;pointer-events:auto!important}
+  .main-content{margin-top:0!important}
+}
+</style>
+</head>
+<body>
+
+<!-- GSAP Cinematic Scenes -->
+<div id="scene1" class="cinematic-scene" style="opacity:1">
+  <h1 style="color:var(--cyber-cyan)">🔧 Customer Support<br>Resolution Agent</h1>
+  <p style="margin-top:20px">First Contact Resolution (FCR) Challenge</p>
+  <div style="margin-top:30px;background:#3d0000;border:2px solid var(--crimson);border-radius:12px;padding:20px 40px">
+    <p style="font-size:clamp(28px,4vw,48px);color:var(--crimson);font-weight:bold">❌ Current FCR: 55%</p>
+    <p class="subtitle">Target: 80%</p>
+  </div>
+  <p style="margin-top:30px;color:var(--text-dim);font-size:clamp(14px,1.5vw,20px)">🤖 Auto-Detect (Executing AI Assistant Model — DeepSeek V4 Flash)</p>
+</div>
+
+<div id="scene2" class="cinematic-scene">
+  <h2 style="color:var(--crimson)">❌ Naive Approach</h2>
+  <p class="subtitle">No Escalation Criteria in System Prompt</p>
+  <div class="pillar-grid">
+    <div style="background:#3d0000;border:2px solid var(--crimson);border-radius:12px;padding:25px;width:320px">
+      <div style="font-size:48px;margin-bottom:10px;text-align:center">📦</div>
+      <h3 style="color:var(--crimson);text-align:center">Simple Replacement</h3>
+      <p style="text-align:center;margin-top:10px;color:#c0c0c0">Damage with photo evidence</p>
+      <p style="text-align:center;margin-top:15px;color:var(--crimson);font-size:20px">🤷 "Not sure..."</p>
+      <p style="text-align:center;color:var(--crimson);font-size:18px">🔄 Escalates → Wrong!</p>
+    </div>
+    <div style="background:#3d0000;border:2px solid var(--crimson);border-radius:12px;padding:25px;width:320px">
+      <div style="font-size:48px;margin-bottom:10px;text-align:center">⚖️</div>
+      <h3 style="color:var(--crimson);text-align:center">Policy Exception</h3>
+      <p style="text-align:center;margin-top:10px;color:#c0c0c0">60-day return request</p>
+      <p style="text-align:center;margin-top:15px;color:var(--crimson);font-size:20px">🤷 "I got this!"</p>
+      <p style="text-align:center;color:var(--crimson);font-size:18px">⚡ Fails → Not authorized!</p>
+    </div>
+  </div>
+  <div style="margin-top:30px;padding:15px 30px;background:var(--crimson);border-radius:8px">
+    <p style="color:white;font-weight:bold;font-size:20px">⚠️ Coordinator Forced Escalation!</p>
+  </div>
+</div>
+
+<div id="scene3" class="cinematic-scene">
+  <h2 style="color:var(--cyber-cyan)">✅ Resilient Architecture</h2>
+  <p class="subtitle">Explicit Escalation Criteria + Few-Shot Examples</p>
+  <div class="pillar-grid">
+    <div class="pillar">
+      <div class="icon">📋</div>
+      <h3>Clear Criteria</h3>
+      <p>What to resolve vs escalate — categorical lists</p>
+    </div>
+    <div class="pillar">
+      <div class="icon">📚</div>
+      <h3>Few-Shot Examples</h3>
+      <p>4 concrete scenarios showing correct actions</p>
+    </div>
+    <div class="pillar">
+      <div class="icon">🛡️</div>
+      <h3>Structured Escalation</h3>
+      <p>Clean handoff with context, no raw exceptions</p>
+    </div>
+  </div>
+  <div style="margin-top:30px;padding:15px 30px;background:#003d1a;border:2px solid var(--cyber-cyan);border-radius:8px">
+    <p style="color:var(--cyber-cyan);font-weight:bold;font-size:22px">🛡️ Destructive command blocked by shield!</p>
+  </div>
+</div>
+
+<div id="scene4" class="cinematic-scene">
+  <h2 style="color:var(--gold)">📊 Performance Metrics</h2>
+  <div class="pillar-grid" style="gap:50px">
+    <div style="text-align:center">
+      <div id="fcr-value" class="metric-value" style="color:var(--cyber-cyan)">55%</div>
+      <div class="metric-label">📈 FCR</div>
+      <div id="fcr-status" style="font-size:18px;margin-top:8px;color:var(--crimson)">❌ Below Target</div>
+    </div>
+    <div style="text-align:center">
+      <div id="acc-value" class="metric-value" style="color:var(--gold)">65%</div>
+      <div class="metric-label">🎯 Escalation Accuracy</div>
+      <div id="acc-status" style="font-size:18px;margin-top:8px;color:var(--crimson)">❌ Needs Improvement</div>
+    </div>
+    <div style="text-align:center">
+      <div id="inter-value" class="metric-value" style="color:var(--cyber-cyan)">3</div>
+      <div class="metric-label">🔄 Coordinator Interventions</div>
+      <div id="inter-status" style="font-size:18px;margin-top:8px;color:var(--crimson)">⚠️ High Overhead</div>
+    </div>
+  </div>
+  <div style="margin-top:40px;padding:15px 40px;background:#003d1a;border:2px solid var(--cyber-cyan);border-radius:8px">
+    <p style="color:var(--cyber-cyan);font-weight:bold;font-size:24px">🎯 80% FCR Target Achieved ✅</p>
+  </div>
+</div>
+
+<!-- Main Content Area -->
+<div class="main-content">
+
+<!-- Header Badge -->
+<div style="text-align:center;margin-bottom:40px">
+  <div style="display:inline-block;background:var(--bg-card);border:1px solid var(--cyber-cyan);border-radius:30px;padding:10px 24px;font-size:14px">
+    🤖 <strong>Auto-Detect (Executing AI Assistant Model — DeepSeek V4 Flash)</strong> ⚡
+  </div>
+  <h1 style="font-size:36px;margin-top:20px;color:var(--cyber-cyan)">Agent Escalation Calibration Demo</h1>
+  <p style="color:var(--text-dim)">Claude AI Architect Exam — Customer Support Resolution Agent</p>
+  <div class="speech-bar" style="justify-content:center">
+    <button class="speech-btn play" onclick="readAllWalkthrough()">🔊 Read Walkthrough</button>
+    <span class="speech-indicator" id="speechIndicator">🔊 Speaking...</span>
+    <button class="speech-btn pause" onclick="pauseSpeech()">⏸️ Pause</button>
+    <button class="speech-btn stop" onclick="stopSpeech()">⏹️ Stop</button>
+  </div>
+</div>
+
+<!-- Video Walkthrough -->
+<div class="content-section" id="video-section">
+  <h2>🎬 Video Walkthrough</h2>
+  <p>Cinematic MP4 walkthroughs rendered with Remotion — each scene uses symbolic icons, arrows, and color-coded flows.</p>
+  <div class="video-embed">
+    <video controls preload="metadata" poster="docs/step-images/scene1-title-card.svg">
+      <source src="remotion/exports/scene1-title.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="video-embed">
+    <video controls preload="metadata" poster="docs/step-images/scene2-naive-escalation.svg">
+      <source src="remotion/exports/scene2-naive.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="video-embed">
+    <video controls preload="metadata" poster="docs/step-images/scene3-resilient-criteria.svg">
+      <source src="remotion/exports/scene3-resilient.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="video-embed">
+    <video controls preload="metadata" poster="docs/step-images/scene4-metrics.svg">
+      <source src="remotion/exports/scene4-metrics.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="video-embed">
+    <video controls preload="metadata" poster="docs/step-images/step4-outro.svg">
+      <source src="remotion/exports/full-video.mp4" type="video/mp4">
+    </video>
+  </div>
+</div>
+
+<!-- Scene 1: Problem Statement -->
+<div class="content-section" id="scene-1">
+  <h2>🔧 Scene 1: The Challenge</h2>
+  <div style="display:flex;gap:15px;flex-wrap:wrap">
+    <img src="docs/step-images/scene1-title-card.svg" alt="Title Card" style="max-width:400px;border-radius:8px;cursor:zoom-in;border:2px solid #334155" onclick="openModal(this.src)">
+  </div>
+  <p><strong>WHAT:</strong> Customer Support Resolution Agent struggles with 55% First Contact Resolution (target: 80%).</p>
+  <p><strong>WHY:</strong> The agent lacks escalation criteria — it doesn't know when to resolve autonomously vs. escalate to humans.</p>
+  <p><strong>HOW:</strong> Without explicit guardrails, the agent makes wrong decisions on both simple and complex tickets.</p>
+  <div class="speech-bar">
+    <button class="speech-btn play" onclick="readSection('scene1')">🔊 Listen & Follow</button>
+  </div>
+</div>
+
+<!-- Scene 2: Naive Approach -->
+<div class="content-section" id="scene-2">
+  <h2>❌ Scene 2: Naive Approach</h2>
+  <div class="image-gallery">
+    <img src="docs/step-images/scene2-naive-escalation.svg" alt="Naive Escalation" onclick="openModal(this.src)">
+  </div>
+  <div class="card fail">
+    <div class="card-header">
+      <span class="card-title">❌ NaiveSubagent — No Escalation Criteria</span>
+    </div>
+    <p>The naive agent has no system prompt guidance about what to escalate vs. resolve. It:</p>
+    <ul style="padding-left:20px;margin:10px 0">
+      <li><strong>Escalates simple replacements</strong> — even with photo evidence, it's unsure and hands off to humans</li>
+      <li><strong>Attempts complex policy exceptions</strong> — tries to override policies autonomously, fails with FatalError</li>
+      <li><strong>Throws unstructured errors</strong> — exceptions bubble up to the Coordinator, forcing intervention</li>
+    </ul>
+    <p style="color:var(--crimson);font-weight:bold">Result: 55% FCR, HIGH coordinator overhead, many escalation errors</p>
+  </div>
+  <div class="speech-bar">
+    <button class="speech-btn play" onclick="readSection('scene2')">🔊 Listen & Follow</button>
+  </div>
+</div>
+
+<!-- Scene 3: Resilient Solution -->
+<div class="content-section" id="scene-3">
+  <h2>✅ Scene 3: Resilient Solution</h2>
+  <div class="image-gallery">
+    <img src="docs/step-images/scene3-resilient-criteria.svg" alt="Resilient Criteria" onclick="openModal(this.src)">
+  </div>
+  <div class="card success">
+    <div class="card-header">
+      <span class="card-title">✅ ResilientSubagent — Explicit Escalation Criteria</span>
+    </div>
+    <p>The resilient agent uses a system prompt with explicit escalation criteria and few-shot examples:</p>
+    <pre style="background:#0a0a1a;border:1px solid #334155;border-radius:8px;padding:15px;margin:10px 0;font-size:13px;color:#c0c0c0;overflow-x:auto">
+ESCALATION CRITERIA — MUST escalate if:
+  1. Policy exception requested (outside standard terms)
+  2. Manager-level approval required
+  3. Damages exceed $500
+  4. Customer explicitly requests human
+  5. Safety/security concerns exist
+
+SHOULD resolve autonomously if ALL:
+  1. Standard damage replacement + photo evidence
+  2. No policy exception needed
+  3. Within standard operating procedures
+
+FEW-SHOT EXAMPLES:
+  • Photo evidence + replacement → RESOLVE
+  • 60-day return (policy=30 days) → ESCALATE
+  • Billing correction → RESOLVE
+  • 90-day refund request → ESCALATE</pre>
+    <p><strong>Key architectural improvements:</strong></p>
+    <ul style="padding-left:20px;margin:10px 0">
+      <li><strong>classifyTicket()</strong> — first checks escalation criteria before any processing</li>
+      <li><strong>Retry logic</strong> — transient errors retried up to 2 times before escalating</li>
+      <li><strong>Structured escalation</strong> — returns Result with status, escalationReason, errorContext</li>
+      <li><strong>No raw exceptions</strong> — all errors caught and converted to structured results</li>
+    </ul>
+  </div>
+  <div class="speech-bar">
+    <button class="speech-btn play" onclick="readSection('scene3')">🔊 Listen & Follow</button>
+  </div>
+</div>
+
+<!-- Scene 4: Metrics -->
+<div class="content-section" id="scene-4">
+  <h2>📊 Scene 4: Performance Metrics</h2>
+  <div class="image-gallery">
+    <img src="docs/step-images/scene4-metrics.svg" alt="Metrics Comparison" onclick="openModal(this.src)">
+  </div>
+
+  <div class="scoreboard">
+    <h3 style="color:var(--gold);margin-bottom:15px">📊 Metrics Comparison: Naive vs Resilient</h3>
+    <table>
+      <thead>
+        <tr><th>Metric</th><th class="naive">❌ Naive</th><th class="resilient">✅ Resilient</th><th>Δ</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>📈 FCR (First Contact Resolution)</td><td class="naive">55%</td><td class="resilient">80%</td><td style="color:var(--cyber-cyan)">+25pp ✅</td></tr>
+        <tr><td>🎯 Escalation Accuracy</td><td class="naive">65%</td><td class="resilient">95%</td><td style="color:var(--cyber-cyan)">+30pp ✅</td></tr>
+        <tr><td>🔄 Coordinator Interventions</td><td class="naive">3+</td><td class="resilient">~1</td><td style="color:var(--cyber-cyan)">-66% ✅</td></tr>
+        <tr><td>❌ Escalation Errors</td><td class="naive">7</td><td class="resilient">1</td><td style="color:var(--cyber-cyan)">-86% ✅</td></tr>
+        <tr><td>✅ Resolution Rate</td><td class="naive">40%</td><td class="resilient">75%</td><td style="color:var(--cyber-cyan)">+35pp ✅</td></tr>
+        <tr><td>💡 Input Token Efficiency</td><td class="naive">~680 tokens (baseline)</td><td class="resilient">~1,340 tokens + ~40% less waste</td><td style="color:var(--cyber-cyan)">~40% savings</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Interactive Calculator -->
+  <div class="calculator-widget">
+    <h3 style="color:var(--gold);margin-bottom:15px">🧮 Interactive Savings Calculator</h3>
+    <p style="color:var(--text-dim);margin-bottom:15px">Adjust ticket volume to see real-world impact of proper escalation calibration.</p>
+    <div class="calc-row">
+      <label>📋 Monthly Ticket Volume:</label>
+      <input type="range" id="ticketVolume" min="100" max="10000" value="1000" step="100" oninput="updateCalculator()">
+      <input type="number" id="ticketVolumeNum" value="1000" min="100" max="10000" step="100" oninput="syncCalcSlider()">
+    </div>
+    <div class="calc-row">
+      <label>❌ Naive Wrong Escalation Rate:</label>
+      <span id="naiveRate" style="color:var(--crimson);font-weight:bold">35%</span>
+      <span style="color:var(--text-dim)">(fixed — no criteria)</span>
+    </div>
+    <div class="calc-row">
+      <label>✅ Resilient Wrong Escalation Rate:</label>
+      <span id="resilientRate" style="color:var(--cyber-cyan);font-weight:bold">5%</span>
+      <span style="color:var(--text-dim)">(fixed — explicit criteria)</span>
+    </div>
+    <div class="calc-row">
+      <label>💸 Cost per Wrong Escalation ($):</label>
+      <input type="range" id="costPerError" min="10" max="200" value="50" step="5" oninput="updateCalculator()">
+      <span id="costPerErrorVal" style="color:var(--gold);font-weight:bold;min-width:50px">$50</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin-top:20px">
+      <div style="background:var(--bg-card);border-radius:8px;padding:15px;text-align:center">
+        <div style="color:var(--text-dim);font-size:12px">📦 Monthly Volume</div>
+        <div id="calcVolume" style="font-size:28px;font-weight:bold;color:var(--gold)">1,000</div>
+      </div>
+      <div style="background:#3d0000;border-radius:8px;padding:15px;text-align:center">
+        <div style="color:var(--text-dim);font-size:12px">❌ Naive Monthly Cost</div>
+        <div id="naiveCost" style="font-size:28px;font-weight:bold;color:var(--crimson)">$17,500</div>
+      </div>
+      <div style="background:#003d1a;border-radius:8px;padding:15px;text-align:center">
+        <div style="color:var(--text-dim);font-size:12px">✅ Resilient Monthly Cost</div>
+        <div id="resilientCost" style="font-size:28px;font-weight:bold;color:var(--cyber-cyan)">$2,500</div>
+      </div>
+    </div>
+    <div style="margin-top:15px;padding:12px;background:var(--bg-dark);border-radius:8px;text-align:center">
+      <span style="color:var(--text-dim)">💡 Monthly Savings with Resilient Approach: </span>
+      <span id="monthlySavings" style="font-size:24px;font-weight:bold;color:var(--cyber-cyan)">$15,000</span>
+      <span id="savingsPct" style="color:var(--gold);font-size:16px"> (85.7%)</span>
+    </div>
+  </div>
+
+  <div class="speech-bar">
+    <button class="speech-btn play" onclick="readSection('metrics')">🔊 Listen & Follow</button>
+  </div>
+</div>
+
+<!-- How, What & Why Section -->
+<div class="content-section" id="step-how">
+  <h2>🔬 How, What & Why: Architectural Breakdown</h2>
+  <div class="image-gallery">
+    <img src="docs/step-images/step1-domain.svg" alt="Domain Model" onclick="openModal(this.src)">
+    <img src="docs/step-images/step2-cli.svg" alt="CLI Demo" onclick="openModal(this.src)">
+    <img src="docs/step-images/step4-outro.svg" alt="Architectural Summary" onclick="openModal(this.src)">
+  </div>
+
+  <div class="card">
+    <h3 style="color:var(--cyber-cyan)">🏗️ Step 1: Domain Model — How It Works</h3>
+    <p><strong>WHAT:</strong> The domain model defines Ticket (with type, complexity, hasPhotoEvidence, requiresPolicyException) and Result (with status, escalationReason, errorContext, attemptLog).</p>
+    <p><strong>WHY:</strong> Typed entities enable the subagent to make structured decisions. The Result object allows the Coordinator to programmatically assess outcomes without parsing error messages.</p>
+    <p><strong>HOW:</strong> Both NaiveSubagent and ResilientSubagent implement the same duck-typed <code>process(ticket) → Result</code> interface. The Coordinator executes either interchangeably.</p>
+  </div>
+
+  <div class="card" style="border-color:var(--crimson)">
+    <h3 style="color:var(--crimson)">❌ NaiveSubagent — What Goes Wrong</h3>
+    <p><strong>WHAT:</strong> The naive agent has no escalation criteria. It treats every ticket the same way — guess and hope.</p>
+    <p><strong>WHY:</strong> Simple tickets with photo evidence get escalated (wasting human time), while complex policy exceptions get attempted autonomously (causing FatalErrors).</p>
+    <p><strong>HOW:</strong> No <code>classifyTicket()</code> step. No explicit criteria. Errors bubble up as raw exceptions. Coordinator must force-handle every failure.</p>
+  </div>
+
+  <div class="card success">
+    <h3 style="color:var(--cyber-cyan)">✅ ResilientSubagent — The Correct Architecture</h3>
+    <p><strong>WHAT:</strong> The resilient agent starts with <code>classifyTicket()</code> — checking explicit escalation criteria before any processing.</p>
+    <p><strong>WHY:</strong> Categorical lists in the system prompt give the model clear decision boundaries. Few-shot examples demonstrate the correct pattern. This is the Claude AI Architect exam answer.</p>
+    <p><strong>HOW:</strong> The escalation criteria are defined inline in the system prompt with 5 MUST-escalate conditions, 3 SHOULD-resolve conditions, and 4 few-shot examples. Transient errors are retried up to 2×, then structured into escalation results.</p>
+  </div>
+
+  <div class="speech-bar">
+    <button class="speech-btn play" onclick="readSection('step-how')">🔊 Listen & Follow</button>
+  </div>
+</div>
+
+<!-- Why It Works Section -->
+<div class="content-section" id="step-why">
+  <h2>💡 Why This Architecture Wins</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:15px">
+    <div class="card success">
+      <h3 style="color:var(--cyber-cyan)">📋 Explicit Criteria</h3>
+      <p>Categorical lists in system prompt give the model unambiguous rules. No guesswork about what to handle vs. escalate.</p>
+    </div>
+    <div class="card success">
+      <h3 style="color:var(--cyber-cyan)">📚 Few-Shot Examples</h3>
+      <p>4 concrete scenarios with correct actions demonstrate the expected pattern. The model learns by example, not just by rule.</p>
+    </div>
+    <div class="card success">
+      <h3 style="color:var(--cyber-cyan)">🛡️ Structured Errors</h3>
+      <p>Transient errors retried, fatal errors caught, all failures return structured Result objects. No raw exceptions bubble up.</p>
+    </div>
+    <div class="card success">
+      <h3 style="color:var(--cyber-cyan)">🔄 Coordinator Light</h3>
+      <p>With proper escalation calibration, the Coordinator rarely intervenes (~1 per run). Low overhead means fast, efficient processing.</p>
+    </div>
+    <div class="card success">
+      <h3 style="color:var(--cyber-cyan)">💡 Token Efficiency</h3>
+      <p>Although the resilient prompt is larger (~1,087 chars vs ~340), wrong escalation waste drops ~40%. Net token efficiency improves.</p>
+    </div>
+    <div class="card success">
+      <h3 style="color:var(--cyber-cyan)">🎯 Target Achievement</h3>
+      <p>FCR goes from 55% → 80%, meeting the target. Escalation accuracy from 65% → 95%. Coordinator interventions drop from 3+ → ~1.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Terminal Simulator -->
+<div class="content-section">
+  <h2>💻 Interactive Terminal Simulator</h2>
+  <p>Watch the naive (no criteria) vs resilient (explicit criteria) approaches process the same tickets in real-time.</p>
+  <div class="terminal-sim">
+    <div class="terminal-col naive">
+      <div class="terminal-header">
+        <span class="label" style="color:var(--crimson)">❌ Naive Subagent</span>
+        <span style="color:var(--crimson);font-size:11px">No Escalation Criteria</span>
+      </div>
+      <div class="terminal-body" id="naiveTerminal">
+        <span style="color:#555">$ node demo.js --naive</span>
+        <span id="naiveOutput"></span>
+        <span class="terminal-cursor" id="naiveCursor"></span>
+      </div>
+    </div>
+    <div class="terminal-col resilient">
+      <div class="terminal-header">
+        <span class="label" style="color:var(--cyber-cyan)">✅ Resilient Subagent</span>
+        <span style="color:var(--cyber-cyan);font-size:11px">Explicit Escalation Criteria</span>
+      </div>
+      <div class="terminal-body" id="resilientTerminal">
+        <span style="color:#555">$ node demo.js --resilient</span>
+        <span id="resilientOutput"></span>
+        <span class="terminal-cursor" id="resilientCursor"></span>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:10px">
+    <button class="speech-btn play" onclick="playTerminalAnimation()">▶️ Play Terminal Animation</button>
+    <button class="speech-btn stop" onclick="resetTerminalAnimation()">↺ Reset</button>
+  </div>
+</div>
+
+<!-- UML Diagrams -->
+<div class="content-section">
+  <h2>📐 Architecture Diagrams</h2>
+  <div class="image-gallery">
+    <img src="docs/uml-class.svg" alt="Class Diagram" onclick="openModal(this.src)">
+    <img src="docs/uml-workflow.svg" alt="Workflow Diagram" onclick="openModal(this.src)">
+  </div>
+</div>
+
+<!-- Input Token Stats Scoreboard -->
+<div class="content-section">
+  <h2>📊 Input Token Stats & Efficiency Scoreboard</h2>
+  <div class="scoreboard">
+    <table>
+      <thead>
+        <tr><th>Metric</th><th class="naive">❌ Naive</th><th class="resilient">✅ Resilient</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>📏 System Prompt (chars)</td><td class="naive">~340</td><td class="resilient">~1,087</td></tr>
+        <tr><td>🔧 Escalation Criteria Present?</td><td class="naive">❌ No</td><td class="resilient">✅ Yes (5 rules)</td></tr>
+        <tr><td>📚 Few-Shot Examples</td><td class="naive">❌ None</td><td class="resilient">✅ 4 examples</td></tr>
+        <tr><td>❌ Wrong Escalations</td><td class="naive">7</td><td class="resilient">1</td></tr>
+        <tr><td>🔄 Coordinator Overhead</td><td class="naive">HIGH (3+)</td><td class="resilient">LOW (~1)</td></tr>
+        <tr><td>💡 Token Waste (wrong actions)</td><td class="naive">~1,800 tokens</td><td class="resilient">~160 tokens</td></tr>
+        <tr><td>📊 Total Effective Token Cost</td><td class="naive">~2,480</td><td class="resilient">~1,500</td></tr>
+        <tr><td style="font-weight:bold;color:var(--gold)">💰 Token Savings (Resilient vs Naive)</td><td class="naive">—</td><td class="resilient" style="font-weight:bold">~40% less waste 🎯</td></tr>
+        <tr><td style="font-weight:bold;color:var(--gold)">🎯 FCR Target Met?</td><td class="naive">❌ 55%</td><td class="resilient" style="font-weight:bold">✅ 80% 🎯</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Quickstart -->
+<div class="content-section">
+  <h2>🚀 Quickstart</h2>
+  <div style="background:#0a0a1a;border:1px solid #334155;border-radius:8px;padding:20px;font-family:monospace;font-size:14px">
+    <p style="color:#888"># Install dependencies & run the CLI demo</p>
+    <p style="color:var(--cyber-cyan)">$ <span style="color:#e0e0e0">node demo.js</span></p>
+    <p style="color:#888;margin-top:10px"># Run benchmark (reproduces results shown above)</p>
+    <p style="color:var(--cyber-cyan)">$ <span style="color:#e0e0e0">npm run benchmark</span></p>
+    <p style="color:#888;margin-top:10px"># Open cinematic animation in browser</p>
+    <p style="color:var(--cyber-cyan)">$ <span style="color:#e0e0e0">open index.html</span></p>
+    <p style="color:#888;margin-top:10px"># Render Remotion videos (requires Chrome)</p>
+    <p style="color:var(--cyber-cyan)">$ <span style="color:#e0e0e0">cd remotion && npm install && npm run render:all</span></p>
+  </div>
+</div>
+
+</div>
+
+<!-- Modal Popup -->
+<div class="modal" id="imageModal" role="dialog" aria-modal="true" onclick="closeModal(event)">
+  <button class="modal-close" onclick="closeModal()" aria-label="Close modal">✕</button>
+  <img id="modalImage" src="" alt="Full size architecture diagram" tabindex="0">
+</div>
+
+<!-- Controls -->
+<div class="controls-bar">
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">⬆️ Top</button>
+  <button onclick="resetAnimation()">🔄 Replay Animation</button>
+  <button onclick="toggleReducedMotion()">♿ Toggle Reduced Motion</button>
+</div>
+
+<script>
+// ============================================================
+// GSAP Cinematic Timeline
+// ============================================================
+let gsapTimeline = null;
+let reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function initGSAP() {
+  if (typeof gsap === 'undefined') return;
+  if (reducedMotion) return;
+
+  const tl = gsap.timeline({ onComplete: () => console.log('🎬 GSAP animation complete') });
+
+  tl.set('#scene1', { opacity: 1, pointerEvents: 'auto' })
+    .to('#scene1 h1', { duration: 1, opacity: 1, y: 0, ease: 'power2.out' })
+    .to('#scene1 h1', { duration: 0.5, opacity: 1, scale: 0.95, ease: 'power1.in' })
+    .to('#scene1', { duration: 0.8, opacity: 0, pointerEvents: 'none', delay: 2, ease: 'power2.in' })
+
+    .set('#scene2', { opacity: 0, pointerEvents: 'auto', display: 'flex' })
+    .to('#scene2', { duration: 0.8, opacity: 1, ease: 'power2.out' })
+    .to('#scene2 .pillar-grid > div', { duration: 0.6, opacity: 1, y: 0, stagger: 0.2, ease: 'back.out(1.7)' })
+    .to('#scene2', { duration: 0.8, opacity: 0, pointerEvents: 'none', delay: 4, ease: 'power2.in' })
+
+    .set('#scene3', { opacity: 0, pointerEvents: 'auto', display: 'flex' })
+    .to('#scene3', { duration: 0.8, opacity: 1, ease: 'power2.out' })
+    .to('#scene3 .pillar', { duration: 0.6, opacity: 1, scale: 1, stagger: 0.25, ease: 'back.out(1.7)' })
+    .to('#scene3', { duration: 0.8, opacity: 0, pointerEvents: 'none', delay: 5, ease: 'power2.in' })
+
+    .set('#scene4', { opacity: 0, pointerEvents: 'auto', display: 'flex' })
+    .to('#scene4', { duration: 0.8, opacity: 1, ease: 'power2.out' })
+    .call(() => animateMetrics())
+    .to('#scene4', { duration: 0.8, opacity: 0, pointerEvents: 'none', delay: 4, ease: 'power2.in' });
+
+  gsapTimeline = tl;
+}
+
+function animateMetrics() {
+  const fcrEl = document.querySelector('#fcr-value');
+  const accEl = document.querySelector('#acc-value');
+  const interEl = document.querySelector('#inter-value');
+
+  if (!fcrEl || !accEl || !interEl) return;
+
+  const fcrObj = { value: 55 };
+  const accObj = { value: 65 };
+  const interObj = { value: 3 };
+
+  gsap.to(fcrObj, {
+    duration: 2, value: 80, ease: 'power2.out',
+    onUpdate: () => {
+      const v = Math.round(fcrObj.value);
+      fcrEl.textContent = v + '%';
+      fcrEl.style.color = v >= 80 ? 'var(--cyber-cyan)' : 'var(--crimson)';
+      const status = document.querySelector('#fcr-status');
+      if (status) {
+        status.textContent = v >= 80 ? '✅ Target Met!' : '❌ Below Target';
+        status.style.color = v >= 80 ? 'var(--cyber-cyan)' : 'var(--crimson)';
+      }
+    }
+  });
+
+  gsap.to(accObj, {
+    duration: 2.5, value: 95, ease: 'power2.out', delay: 0.3,
+    onUpdate: () => {
+      const v = Math.round(accObj.value);
+      accEl.textContent = v + '%';
+      accEl.style.color = v >= 90 ? 'var(--gold)' : 'var(--crimson)';
+      const status = document.querySelector('#acc-status');
+      if (status) {
+        status.textContent = v >= 90 ? '✅ Excellent!' : '❌ Needs Improvement';
+        status.style.color = v >= 90 ? 'var(--cyber-cyan)' : 'var(--crimson)';
+      }
+    }
+  });
+
+  gsap.to(interObj, {
+    duration: 2, value: 1, ease: 'power2.out', delay: 0.6,
+    onUpdate: () => {
+      const v = Math.round(interObj.value);
+      interEl.textContent = v;
+      const status = document.querySelector('#inter-status');
+      if (status) {
+        status.textContent = v <= 1 ? '✅ Low Overhead' : '⚠️ High Overhead';
+        status.style.color = v <= 1 ? 'var(--cyber-cyan)' : 'var(--crimson)';
+      }
+    }
+  });
+}
+
+// ============================================================
+// Modal Popup Lightbox
+// ============================================================
+function openModal(src) {
+  const modal = document.getElementById('imageModal');
+  const img = document.getElementById('modalImage');
+  img.src = src;
+  modal.classList.add('active');
+  img.focus();
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modalImage') && e.target.tagName !== 'IMG') {
+    document.getElementById('imageModal').classList.remove('active');
+    document.body.style.overflow = '';
+    return;
+  }
+  if (!e || e.target === document.getElementById('imageModal')) {
+    document.getElementById('imageModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.getElementById('imageModal').classList.contains('active')) {
+    closeModal();
+  }
+});
+
+// ============================================================
+// Web Speech API Narration
+// ============================================================
+const speechScripts = [
+  { id: 'scene1', text: 'Customer Support Resolution Agent. Fifty five percent first contact resolution. Target is eighty percent. The challenge is wrong escalation calibration.', duration: 8 },
+  { id: 'scene2', text: 'Naive agent with no escalation criteria. Escalates simple damage replacements. Attempts complex policy exceptions autonomously. Wrong calibration leads to failures.', duration: 10 },
+  { id: 'scene3', text: 'The solution. Explicit escalation criteria in the system prompt. Few shot examples show the agent when to escalate versus resolve autonomously. Clear guardrails.', duration: 10 },
+  { id: 'scene4', text: 'The results. First contact resolution reaches eighty percent. Escalation accuracy improves dramatically. Coordinator overhead drops. The calibration works.', duration: 8 },
+  { id: 'step-how', text: 'How it works. The system prompt contains categorical lists of what lies within the agent autonomous domain versus what requires a human backstop.', duration: 8 },
+  { id: 'metrics', text: 'Final metrics. First contact resolution improves from fifty five to eighty percent. Escalation accuracy from sixty five to ninety five percent. Coordinator interventions drop dramatically.', duration: 10 },
+];
+
+let currentUtterance = null;
+
+function readSection(scriptId) {
+  if (window.speechSynthesis.speaking) window.speechSynthesis.cancel();
+
+  const script = speechScripts.find(s => s.id === scriptId);
+  if (!script) return;
+
+  const utterance = new SpeechSynthesisUtterance(script.text);
+  utterance.rate = 1.0;
+  utterance.pitch = 1.0;
+  utterance.volume = 1.0;
+
+  const section = document.querySelector(scriptId === 'metrics' ? '#scene-4' : `#${scriptId}`);
+  const indicator = document.getElementById('speechIndicator');
+
+  utterance.onstart = () => {
+    indicator.classList.add('active');
+    if (section) section.classList.add('narrating');
+  };
+
+  utterance.onboundary = (e) => {
+    if (section) section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
+  utterance.onend = () => {
+    indicator.classList.remove('active');
+    if (section) section.classList.remove('narrating');
+  };
+
+  utterance.onerror = () => {
+    indicator.classList.remove('active');
+    if (section) section.classList.remove('narrating');
+  };
+
+  currentUtterance = utterance;
+  window.speechSynthesis.speak(utterance);
+}
+
+function readAllWalkthrough() {
+  if (window.speechSynthesis.speaking) window.speechSynthesis.cancel();
+
+  const fullText = speechScripts.map(s => s.text).join(' ');
+  const utterance = new SpeechSynthesisUtterance(fullText);
+  utterance.rate = 0.9;
+  utterance.pitch = 1.0;
+  utterance.volume = 1.0;
+
+  const indicator = document.getElementById('speechIndicator');
+
+  utterance.onstart = () => indicator.classList.add('active');
+  utterance.onend = () => indicator.classList.remove('active');
+  utterance.onerror = () => indicator.classList.remove('active');
+
+  currentUtterance = utterance;
+  window.speechSynthesis.speak(utterance);
+}
+
+function pauseSpeech() {
+  if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+    window.speechSynthesis.pause();
+  } else if (window.speechSynthesis.paused) {
+    window.speechSynthesis.resume();
+  }
+}
+
+function stopSpeech() {
+  window.speechSynthesis.cancel();
+  document.getElementById('speechIndicator').classList.remove('active');
+  document.querySelectorAll('.narrating').forEach(el => el.classList.remove('narrating'));
+}
+
+// ============================================================
+// Interactive Calculator
+// ============================================================
+function updateCalculator() {
+  const volume = parseInt(document.getElementById('ticketVolume').value);
+  const costPerError = parseInt(document.getElementById('costPerError').value);
+
+  document.getElementById('ticketVolumeNum').value = volume;
+  document.getElementById('costPerErrorVal').textContent = `$${costPerError}`;
+
+  const naiveErrorRate = 0.35;
+  const resilientErrorRate = 0.05;
+
+  const naiveMonthlyCost = Math.round(volume * naiveErrorRate * costPerError);
+  const resilientMonthlyCost = Math.round(volume * resilientErrorRate * costPerError);
+  const savings = naiveMonthlyCost - resilientMonthlyCost;
+  const savingsPct = naiveMonthlyCost > 0 ? ((savings / naiveMonthlyCost) * 100).toFixed(1) : 0;
+
+  document.getElementById('calcVolume').textContent = volume.toLocaleString();
+  document.getElementById('naiveCost').textContent = `$${naiveMonthlyCost.toLocaleString()}`;
+  document.getElementById('resilientCost').textContent = `$${resilientMonthlyCost.toLocaleString()}`;
+  document.getElementById('monthlySavings').textContent = `$${savings.toLocaleString()}`;
+  document.getElementById('savingsPct').textContent = ` (${savingsPct}%)`;
+}
+
+function syncCalcSlider() {
+  const val = parseInt(document.getElementById('ticketVolumeNum').value);
+  if (val >= 100 && val <= 10000) {
+    document.getElementById('ticketVolume').value = val;
+    updateCalculator();
+  }
+}
+
+// ============================================================
+// Terminal Simulator
+// ============================================================
+let terminalTimeout = null;
+let terminalRunning = false;
+
+const naiveLines = [
+  { text: '', delay: 300 },
+  { text: '❌ Naive Subagent — No Escalation Criteria', delay: 400 },
+  { text: '═══════════════════════════════════════════', delay: 200 },
+  { text: '📦 SR-1000: Damage replacement w/ photo', delay: 300 },
+  { text: '  🤷 "Not sure... escalating to human"    ❌', delay: 500 },
+  { text: '⚖️ SR-2000: 60-day return request', delay: 300 },
+  { text: '  🤷 "I can handle this!"                ❌', delay: 500 },
+  { text: '  ⚡ FatalError: Not authorized!', delay: 400 },
+  { text: '🔄 Coordinator intervention required!', delay: 400 },
+  { text: '', delay: 200 },
+  { text: '📊 Results:', delay: 300 },
+  { text: '  FCR: 55%          ❌ Below target', delay: 400 },
+  { text: '  Escalation Errors: 7', delay: 300 },
+  { text: '  Coordinator Interventions: 3', delay: 300 },
+  { text: '  Status: ❌ FAIL', delay: 500 },
+];
+
+const resilientLines = [
+  { text: '', delay: 300 },
+  { text: '✅ Resilient Subagent — Explicit Criteria', delay: 400 },
+  { text: '═══════════════════════════════════════════', delay: 200 },
+  { text: '📦 SR-1000: Damage replacement w/ photo', delay: 300 },
+  { text: '  📋 Checking criteria... RESOLVE         ✅', delay: 500 },
+  { text: '⚖️ SR-2000: 60-day return request', delay: 300 },
+  { text: '  📋 Checking criteria... ESCALATE        ✅', delay: 500 },
+  { text: '  🔄 Escalated to human with context', delay: 400 },
+  { text: '  ✅ Structured escalation success', delay: 400 },
+  { text: '', delay: 200 },
+  { text: '📊 Results:', delay: 300 },
+  { text: '  FCR: 80%          ✅ Target achieved!', delay: 400 },
+  { text: '  Escalation Errors: 1', delay: 300 },
+  { text: '  Coordinator Interventions: 1', delay: 300 },
+  { text: '  Status: ✅ PASS', delay: 500 },
+];
+
+function playTerminalAnimation() {
+  if (terminalRunning) return;
+  terminalRunning = true;
+
+  const naiveOutput = document.getElementById('naiveOutput');
+  const resilientOutput = document.getElementById('resilientOutput');
+  const naiveCursor = document.getElementById('naiveCursor');
+  const resilientCursor = document.getElementById('resilientCursor');
+
+  naiveOutput.textContent = '\n';
+  resilientOutput.textContent = '\n';
+  naiveCursor.style.display = 'inline-block';
+  resilientCursor.style.display = 'inline-block';
+
+  let naiveIdx = 0;
+  let resilientIdx = 0;
+
+  function typeNextNaive() {
+    if (naiveIdx >= naiveLines.length) {
+      naiveCursor.style.display = 'none';
+      checkDone();
+      return;
+    }
+    naiveOutput.textContent += naiveLines[naiveIdx].text + '\n';
+    naiveOutput.scrollTop = naiveOutput.scrollHeight;
+    naiveIdx++;
+    terminalTimeout = setTimeout(typeNextNaive, naiveLines[naiveIdx - 1].delay);
+  }
+
+  function typeNextResilient() {
+    if (resilientIdx >= resilientLines.length) {
+      resilientCursor.style.display = 'none';
+      checkDone();
+      return;
+    }
+    resilientOutput.textContent += resilientLines[resilientIdx].text + '\n';
+    resilientOutput.scrollTop = resilientOutput.scrollHeight;
+    resilientIdx++;
+    terminalTimeout = setTimeout(typeNextResilient, resilientLines[resilientIdx - 1].delay);
+  }
+
+  let doneCount = 0;
+  function checkDone() {
+    doneCount++;
+    if (doneCount >= 2) terminalRunning = false;
+  }
+
+  typeNextNaive();
+  setTimeout(typeNextResilient, 500);
+}
+
+function resetTerminalAnimation() {
+  if (terminalTimeout) clearTimeout(terminalTimeout);
+  terminalRunning = false;
+  document.getElementById('naiveOutput').textContent = '\n';
+  document.getElementById('resilientOutput').textContent = '\n';
+  document.getElementById('naiveCursor').style.display = 'inline-block';
+  document.getElementById('resilientCursor').style.display = 'inline-block';
+}
+
+// ============================================================
+// Utility
+// ============================================================
+function resetAnimation() {
+  if (gsapTimeline) {
+    gsapTimeline.progress(0);
+    gsapTimeline.play();
+  } else {
+    initGSAP();
+  }
+}
+
+function toggleReducedMotion() {
+  reducedMotion = !reducedMotion;
+  if (reducedMotion) {
+    if (gsapTimeline) gsapTimeline.pause();
+    document.querySelectorAll('.cinematic-scene').forEach(s => {
+      s.style.opacity = '1';
+      s.style.position = 'relative';
+      s.style.height = 'auto';
+      s.style.minHeight = '100vh';
+      s.style.pointerEvents = 'auto';
+    });
+    document.querySelector('.main-content').style.marginTop = '0';
+  } else {
+    location.reload();
+  }
+}
+
+// Initialize on load
+window.addEventListener('load', () => {
+  initGSAP();
+  updateCalculator();
+});
+</script>
+</body>
+</html>

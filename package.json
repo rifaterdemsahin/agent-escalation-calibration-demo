@@ -1,0 +1,24 @@
+{
+  "name": "agent-escalation-calibration-demo",
+  "version": "1.0.0",
+  "description": "🔧 Claude AI Architect Exam Demo — Customer Support Resolution Agent Escalation Calibration",
+  "type": "module",
+  "scripts": {
+    "start": "node demo.js",
+    "naive": "node demo.js --naive",
+    "resilient": "node demo.js --resilient",
+    "demo": "node demo.js",
+    "benchmark": "node demo.js",
+    "preview": "open index.html"
+  },
+  "keywords": [
+    "claude-architect",
+    "ai-agents",
+    "escalation-calibration",
+    "system-prompt",
+    "few-shot",
+    "architectural-demo"
+  ],
+  "license": "MIT",
+  "author": "Auto-Detect (Executing AI Assistant Model — DeepSeek V4 Flash)"
+}
